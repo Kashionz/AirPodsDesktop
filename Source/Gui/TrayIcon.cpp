@@ -65,9 +65,6 @@ TrayIcon::TrayIcon(
     connect(
         _controlCenter, &ControlCenter::AirPodsSettingsRequested, this,
         &TrayIcon::OnSettingsClicked);
-    connect(_controlCenter, &ControlCenter::AppSettingsRequested, this, [this] {
-        ShowSettingsPage(SettingsWindow::Page::General);
-    });
     connect(_controlCenter, &ControlCenter::QuickConnectRequested, this, [this] {
         _quickConnect.Request();
     });

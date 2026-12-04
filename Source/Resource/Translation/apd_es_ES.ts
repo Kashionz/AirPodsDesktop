@@ -108,10 +108,6 @@ Disfrútalo.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>AirPodsDesktop settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>More</source>
         <translation type="unfinished"></translation>
     </message>
@@ -227,31 +223,19 @@ Disfrútalo.</translation>
         <source>Quick connect</source>
         <translation>Conexión rápida</translation>
     </message>
+    <message>
+        <source>Switch to light mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch to dark mode</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Gui::MainWindow</name>
     <message>
-        <source>Off</source>
-        <translation>No</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Transpa­rencia</translation>
-    </message>
-    <message>
-        <source>Adaptive</source>
-        <translation>Adapta­tivo</translation>
-    </message>
-    <message>
-        <source>Noise cancellation</source>
-        <translation>Cancela­ción de ruido</translation>
-    </message>
-    <message>
         <source>Choose your AirPods</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Noise control · %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
@@ -561,7 +545,7 @@ Disfrútalo.</translation>
     <message>
         <source>Off</source>
         <comment>switch state</comment>
-        <translation type="unfinished"></translation>
+        <translation type="unfinished">No</translation>
     </message>
     <message>
         <source>Remove from the cycle</source>

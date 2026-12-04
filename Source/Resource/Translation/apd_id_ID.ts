@@ -108,10 +108,6 @@ Selamat menikmati.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>AirPodsDesktop settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>More</source>
         <translation type="unfinished"></translation>
     </message>
@@ -227,31 +223,19 @@ Selamat menikmati.</translation>
         <source>Quick connect</source>
         <translation>Koneksi cepat</translation>
     </message>
+    <message>
+        <source>Switch to light mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch to dark mode</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Gui::MainWindow</name>
     <message>
-        <source>Off</source>
-        <translation>Mati</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Transparansi</translation>
-    </message>
-    <message>
-        <source>Adaptive</source>
-        <translation>Adaptif</translation>
-    </message>
-    <message>
-        <source>Noise cancellation</source>
-        <translation>Peredam Bising</translation>
-    </message>
-    <message>
         <source>Choose your AirPods</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Noise control · %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

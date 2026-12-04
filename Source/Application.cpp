@@ -255,9 +255,6 @@ void ApdApplication::ConnectAirPodsManager()
     connect(
         manager, &Core::AirPods::Manager::StateUpdated, mainWindow, &Gui::MainWindow::UpdateState);
     connect(
-        mainWindow, &Gui::MainWindow::ListeningModeRequested, manager,
-        &Core::AirPods::Manager::SetListeningMode);
-    connect(
         manager, &Core::AirPods::Manager::StateUpdated, _trayIcon.get(),
         &Gui::TrayIcon::UpdateState);
     connect(
@@ -452,7 +449,7 @@ void ApdApplication::OnLanguageLocaleChanged(const QLocale &locale)
 
 void ApdApplication::OnAppearanceModeChanged(Core::Settings::AppearanceMode mode)
 {
-    Gui::Theme::Manager::Instance().SetMode(ToThemeMode(mode));
+    Gui::Theme::CrossFadeToMode(ToThemeMode(mode)); // chosen while watching: fade, don't flash
 }
 
 void ApdApplication::OnAutoRunChanged(bool enable)

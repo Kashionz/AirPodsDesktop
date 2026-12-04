@@ -17,7 +17,6 @@
 //
 
 #include "MainWindow.h"
-#include "AapStatus.h"
 
 #include <QScreen>
 #include <QCursor>
@@ -69,15 +68,6 @@ MainWindow::MainWindow(QWidget *parent) : QDialog{parent}
     _ui.deviceLabel->setWordWrap(true);
     _ui.deviceLabel->setAlignment(Qt::AlignHCenter | Qt::AlignTop);
     _ui.deviceLabel->setProperty("fontRole", "display");
-
-    _modeControl->setGeometry(_modeControlGeometry);
-    _modeControl->hide();
-    RetranslateModeControl();
-    connect(_modeControl, &Widget::SegmentedControl::Activated, this, [this](int index) {
-        if (index >= 0 && static_cast<size_t>(index) < _shownModes.size()) {
-            emit ListeningModeRequested(_shownModes[static_cast<size_t>(index)]);
-        }
-    });
 
     ApplyTheme();
     connect(&Theme::Manager::Instance(), &Theme::Manager::Changed, this, &MainWindow::ApplyTheme);
@@ -614,52 +604,6 @@ void MainWindow::Repaint()
     applyBattery(_caseBattery, presentation.caseBattery);
     LayoutBatteryRows();
 
-    // The noise control strip stays while the AirPods are here, dimmed with the reason when
-    // there is no listening mode (PRODUCT.md, principle 3); the bind button, which shares this
-    // area, only appears when no device is bound.
-    // Only the modes this model has; none for a model without noise control (critique F3).
-    const auto modes = presentation.animationModel.has_value()
-                           ? Core::AirPods::SupportedListeningModes(
-                                 *presentation.animationModel, presentation.listeningMode)
-                           : std::vector<Core::Aap::ListeningMode>{};
-    if (modes != _shownModes) {
-        _shownModes = modes;
-        RetranslateModeControl();
-    }
-    if (_shownModes.empty()) {
-        _modeControl->hide();
-    }
-    else if (presentation.listeningMode.has_value()) {
-        const auto it =
-            std::find(_shownModes.begin(), _shownModes.end(), *presentation.listeningMode);
-        _modeControl->SetSelected(
-            it == _shownModes.end()
-                ? std::nullopt
-                : std::optional<int>{static_cast<int>(it - _shownModes.begin())});
-        _modeControl->setEnabled(true);
-        _modeControl->setToolTip({});
-        _modeControl->SetPlaceholder({});
-        _modeControl->show();
-    }
-    else if (
-        presentation.buttonAction == ButtonAction::NoButton &&
-        presentation.animationModel.has_value())
-    {
-        const bool ready = presentation.aap == Core::Aap::Availability::Ready;
-        _modeControl->SetSelected(std::nullopt);
-        _modeControl->setEnabled(false);
-        _modeControl->setToolTip(
-            ready ? AapStatus::NotReported() : AapStatus::Reason(presentation.aap));
-        // Written in the strip itself: the popup is not activated and hides on its own, so a
-        // tooltip alone would never be seen.
-        _modeControl->SetPlaceholder(
-            tr("Noise control · %1")
-                .arg(ready ? AapStatus::NotReported() : AapStatus::Short(presentation.aap)));
-        _modeControl->show();
-    }
-    else {
-        _modeControl->hide();
-    }
     _lastPresentation = presentation;
 
     if (!_isVisible) {
@@ -692,28 +636,6 @@ void MainWindow::Repaint()
     }
 }
 
-void MainWindow::RetranslateModeControl()
-{
-    QStringList names;
-    for (const auto mode : _shownModes) {
-        switch (mode) {
-        case Core::Aap::ListeningMode::Off:
-            names.push_back(tr("Off"));
-            break;
-        case Core::Aap::ListeningMode::NoiseCancellation:
-            names.push_back(tr("Noise cancellation"));
-            break;
-        case Core::Aap::ListeningMode::Transparency:
-            names.push_back(tr("Transparency"));
-            break;
-        case Core::Aap::ListeningMode::Adaptive:
-            names.push_back(tr("Adaptive"));
-            break;
-        }
-    }
-    _modeControl->SetItems(names);
-}
-
 void MainWindow::ApplyTheme()
 {
     const auto &colors = Theme::Manager::Instance().Colors();
@@ -731,12 +653,6 @@ void MainWindow::ApplyTheme()
         battery->setHeadRadius(1.5);
         Utils::Qt::SetPaletteColor(battery, QPalette::WindowText, colors.mainText);
     }
-
-    // iOS segmented control: a grey track; the thumb is white in light mode, a lighter grey in
-    // dark mode.
-    _modeControl->SetColors(
-        colors.mainCloseBg, colors.dark ? colors.mainClosePressed : colors.mainSurface,
-        colors.mainText);
 
     // Restyling can put back the title's font from before it was fitted; fit it again.
     FitDeviceLabelFont(_ui.deviceLabel->accessibleName());

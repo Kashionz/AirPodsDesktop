@@ -74,7 +74,7 @@ struct Fluent {
     QColor comboFill, comboHover, comboPressed;
     QColor flyout, flyoutBorder, flyoutSelected, flyoutHover, flyoutSelectedHover;
 
-    QColor segmentTrack, segmentThumb, segmentDotHover;
+    QColor segmentTrack, segmentThumb;
     QColor batteryTrack, success, critical;
     // An InfoBar of severity "caution": why the AirPods' own settings are unavailable.
     QColor cautionFill, cautionBorder;
@@ -308,8 +308,14 @@ class NoiseControl : public QWidget
     Q_OBJECT
 
 public:
+    // The settings window's strip, or the Control Center's (DESIGN.md, Control Center): a 30px
+    // accent disc and a thumb that slides without overshoot. Both darken the ink on hover, grey
+    // a held segment and choose on release; labels wrap to fit.
+    enum class Style { Settings, ControlCenter };
+
     explicit NoiseControl(QWidget *parent);
 
+    void SetStyle(Style style);
     void SetItems(const QStringList &items);
     void SetSelected(std::optional<int> index);
     QSize sizeHint() const override;
@@ -328,6 +334,7 @@ protected:
     void paintEvent(QPaintEvent *event) override;
     void mouseMoveEvent(QMouseEvent *event) override;
     void mousePressEvent(QMouseEvent *event) override;
+    void mouseReleaseEvent(QMouseEvent *event) override;
     void leaveEvent(QEvent *event) override;
     void keyPressEvent(QKeyEvent *event) override;
 
@@ -335,13 +342,20 @@ private:
     int IndexAt(const QPoint &pos) const;
     QRectF SegmentRect(int index) const;
     QFont LabelFont(bool active, qreal segmentWidth) const;
-    qreal LabelSize(qreal segmentWidth) const; // 11.5px down to 9px, until every word fits
-    int LabelLines(qreal segmentWidth) const;  // 1 or 2
+    // Settings: 11.5px down to 9px; Control Center: 12px down to 10px; until every word fits.
+    qreal LabelSize(qreal segmentWidth) const;
+    int LabelLines(qreal segmentWidth) const; // 1 or 2
+    qreal Inset() const;                      // between the track's edge and the segments
+    qreal TextInset() const;                  // between a segment's edge and its label
+    void PaintControlCenter(QPainter &painter);
+    static QColor PressedFill(const Fluent &f); // a segment held down
 
+    Style _style{Style::Settings};
     QStringList _items;
     std::optional<int> _selected;
     int _hovered{-1};
-    qreal _thumb{0}; // segment position of the thumb
+    int _pressed{-1}; // the segment held down; it is chosen on release
+    qreal _thumb{0};  // segment position of the thumb
     QVariantAnimation *_animation;
 };
 

@@ -108,10 +108,6 @@ Keyfini çıkarın.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>AirPodsDesktop settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>More</source>
         <translation type="unfinished"></translation>
     </message>
@@ -227,31 +223,19 @@ Keyfini çıkarın.</translation>
         <source>Quick connect</source>
         <translation>Hızlı bağlantı</translation>
     </message>
+    <message>
+        <source>Switch to light mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch to dark mode</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Gui::MainWindow</name>
     <message>
-        <source>Off</source>
-        <translation>Kapalı</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Şeffaflık</translation>
-    </message>
-    <message>
-        <source>Adaptive</source>
-        <translation>Uyarla­nabilir</translation>
-    </message>
-    <message>
-        <source>Noise cancellation</source>
-        <translation>Gürültü Engelleme</translation>
-    </message>
-    <message>
         <source>Choose your AirPods</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Noise control · %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

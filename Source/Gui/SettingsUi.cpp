@@ -198,7 +198,6 @@ Fluent Fluent::Current()
         f.flyoutSelectedHover = QColor{"#E6E6E6"};
         f.segmentTrack = QColor{"#F3F3F3"};
         f.segmentThumb = QColor{"#FFFFFF"};
-        f.segmentDotHover = QColor{"#E4E4E4"};
         f.batteryTrack = QColor{"#E0E0E0"};
         f.success = QColor{"#0F7B0F"};
         f.cautionFill = QColor{"#FFF4CE"};
@@ -255,7 +254,6 @@ Fluent Fluent::Current()
         f.flyoutSelectedHover = QColor{"#3D3D3D"};
         f.segmentTrack = QColor{"#232323"};
         f.segmentThumb = QColor{"#3A3A3A"};
-        f.segmentDotHover = QColor{"#3A3A3A"};
         f.batteryTrack = QColor{"#3A3A3A"};
         f.success = QColor{"#6CCB5F"};
         f.cautionFill = QColor{"#433519"};
@@ -1322,6 +1320,24 @@ NoiseControl::NoiseControl(QWidget *parent)
     });
 }
 
+void NoiseControl::SetStyle(Style style)
+{
+    _style = style;
+    if (style == Style::ControlCenter) {
+        // The prototype's slide, cubic-bezier(.16, 1, .3, 1) over 220ms: no overshoot.
+        _animation->setDuration(220);
+        _animation->setEasingCurve(QEasingCurve::OutExpo);
+        // As tall as its labels need, from the width it is given.
+        setMinimumHeight(0);
+        setMaximumHeight(QWIDGETSIZE_MAX);
+        QSizePolicy policy{QSizePolicy::Preferred, QSizePolicy::Fixed};
+        policy.setHeightForWidth(true);
+        setSizePolicy(policy);
+    }
+    updateGeometry();
+    update();
+}
+
 void NoiseControl::SetItems(const QStringList &items)
 {
     _items = items;
@@ -1358,22 +1374,34 @@ QSize NoiseControl::sizeHint() const
     return QSize{300, heightForWidth(300)};
 }
 
+qreal NoiseControl::Inset() const
+{
+    return _style == Style::ControlCenter ? 3 : 2;
+}
+
+qreal NoiseControl::TextInset() const
+{
+    return _style == Style::ControlCenter ? 2 : 3;
+}
+
 qreal NoiseControl::LabelSize(qreal segmentWidth) const
 {
+    const qreal largest = _style == Style::ControlCenter ? 12 : 11.5;
+    const qreal smallest = _style == Style::ControlCenter ? 10 : 9;
     // Measured in the bold face: the selected label is the widest a label gets.
-    for (qreal size = 11.5; size > 9; size -= 0.5) {
+    for (qreal size = largest; size > smallest; size -= 0.5) {
         const QFontMetricsF metrics{SizedFont(font(), size, QFont::DemiBold)};
         bool fits = true;
         for (const auto &item : _items) {
             for (const auto &word : item.split(QLatin1Char(' '), Qt::SkipEmptyParts)) {
-                fits = fits && metrics.horizontalAdvance(word) <= segmentWidth - 6;
+                fits = fits && metrics.horizontalAdvance(word) <= segmentWidth - 2 * TextInset();
             }
         }
         if (fits) {
             return size;
         }
     }
-    return 9;
+    return smallest;
 }
 
 QFont NoiseControl::LabelFont(bool active, qreal segmentWidth) const
@@ -1385,7 +1413,7 @@ int NoiseControl::LabelLines(qreal segmentWidth) const
 {
     const QFontMetricsF metrics{LabelFont(true, segmentWidth)};
     for (const auto &item : _items) {
-        if (metrics.horizontalAdvance(item) > segmentWidth - 6) {
+        if (metrics.horizontalAdvance(item) > segmentWidth - 2 * TextInset()) {
             return 2;
         }
     }
@@ -1394,6 +1422,13 @@ int NoiseControl::LabelLines(qreal segmentWidth) const
 
 int NoiseControl::heightForWidth(int width) const
 {
+    if (_style == Style::ControlCenter) {
+        // Track inset, 8px above the disc, the 30px disc, 4px, the label, 7px below.
+        const qreal segment = (width - 2 * Inset()) / std::max<qsizetype>(1, _items.size());
+        const QFont label = LabelFont(true, segment);
+        return static_cast<int>(
+            std::ceil(2 * Inset() + 8 + 30 + 4 + LineHeight(label) * LabelLines(segment) + 7));
+    }
     const qreal segment = (width - 4.0) / std::max<qsizetype>(1, _items.size());
     const int extra = LabelLines(segment) > 1
                           ? static_cast<int>(std::ceil(LineHeight(LabelFont(true, segment))))
@@ -1403,8 +1438,9 @@ int NoiseControl::heightForWidth(int width) const
 
 QRectF NoiseControl::SegmentRect(int index) const
 {
-    const qreal w = (width() - 4.0) / std::max<qsizetype>(1, _items.size());
-    return QRectF{2 + index * w, 2, w, height() - 4.0};
+    const qreal inset = Inset();
+    const qreal w = (width() - 2 * inset) / std::max<qsizetype>(1, _items.size());
+    return QRectF{inset + index * w, inset, w, height() - 2 * inset};
 }
 
 int NoiseControl::IndexAt(const QPoint &pos) const
@@ -1417,6 +1453,64 @@ int NoiseControl::IndexAt(const QPoint &pos) const
     return -1;
 }
 
+QColor NoiseControl::PressedFill(const Fluent &f)
+{
+    return f.dark ? QColor{"#262626"} : QColor{"#EDEDED"};
+}
+
+void NoiseControl::PaintControlCenter(QPainter &painter)
+{
+    const auto f = Fluent::Current();
+    painter.setPen(Qt::NoPen);
+    painter.setBrush(f.segmentTrack);
+    painter.drawRoundedRect(QRectF{rect()}, 12, 12);
+
+    if (_selected.has_value() && !_items.isEmpty()) {
+        const QRectF segment = SegmentRect(0);
+        const qreal position = std::clamp(_thumb, 0.0, qreal(_items.size() - 1));
+        const QRectF thumb{
+            Inset() + position * segment.width(), segment.top(), segment.width(), segment.height()};
+        PaintShadow(painter, thumb, 9, 2, f.dark ? 60 : 36); // 0 1px 3px rgba(0, 0, 0, .14)
+        painter.setPen(Qt::NoPen);
+        painter.setBrush(f.segmentThumb);
+        painter.drawRoundedRect(thumb, 9, 9);
+    }
+
+    const QColor pressedFill = PressedFill(f);
+    for (int i = 0; i < _items.size(); ++i) {
+        const QRectF segment = SegmentRect(i);
+        const bool active = _selected == i;
+        // Hover only darkens the ink, as the prototype's :hover does; no fill, no growth.
+        const bool hovered = _hovered == i && isEnabled();
+        if (_pressed == i && isEnabled()) {
+            painter.setPen(Qt::NoPen);
+            painter.setBrush(pressedFill);
+            painter.drawRoundedRect(segment, 9, 9);
+        }
+        const qreal top = segment.top() + 8;
+        const QPointF center{segment.center().x(), top + 15};
+        if (active) {
+            painter.setPen(Qt::NoPen);
+            painter.setBrush(f.accent);
+            painter.drawEllipse(center, 15.0, 15.0);
+        }
+        PaintSvg(
+            painter, QRectF{center.x() - 10, center.y() - 10, 20, 20},
+            Icons::kModes[std::min(i, 3)], "0 0 20 20",
+            active ? f.onAccent : (hovered ? f.text : f.textSecondary), 1.4);
+
+        const QFont label = LabelFont(active, segment.width());
+        const qreal labelHeight = LineHeight(label) * LabelLines(segment.width());
+        painter.setFont(label);
+        painter.setPen(active || hovered ? f.text : f.textSecondary);
+        painter.drawText(
+            QRectF{
+                segment.left() + TextInset(), top + 30 + 4, segment.width() - 2 * TextInset(),
+                labelHeight},
+            Qt::AlignHCenter | Qt::AlignTop | Qt::TextWordWrap, _items[i]);
+    }
+}
+
 void NoiseControl::paintEvent(QPaintEvent *)
 {
     const auto f = Fluent::Current();
@@ -1424,6 +1518,10 @@ void NoiseControl::paintEvent(QPaintEvent *)
     painter.setRenderHint(QPainter::Antialiasing);
     if (!isEnabled()) {
         painter.setOpacity(0.45); // unavailable: the notice above says why
+    }
+    if (_style == Style::ControlCenter) {
+        PaintControlCenter(painter);
+        return;
     }
     painter.setPen(Qt::NoPen);
     painter.setBrush(f.segmentTrack);
@@ -1449,33 +1547,31 @@ void NoiseControl::paintEvent(QPaintEvent *)
     for (int i = 0; i < _items.size(); ++i) {
         const QRectF segment = SegmentRect(i);
         const bool active = _selected == i;
-        const bool hovered = _hovered == i && !active;
-        const qreal scale = active ? 1 : (hovered ? 1.04 : 0.92);
+        // As in the Control Center: hover only darkens the ink, a held segment greys.
+        const bool hovered = _hovered == i && isEnabled();
+        if (_pressed == i && isEnabled()) {
+            painter.setPen(Qt::NoPen);
+            painter.setBrush(PressedFill(f));
+            painter.drawRoundedRect(segment, 5, 5);
+        }
         const QFont label = LabelFont(active, segment.width());
-        const QFontMetricsF labelMetrics{label};
         const qreal labelHeight = LineHeight(label) * LabelLines(segment.width());
         const qreal block = 24 + 3 + labelHeight;
         const qreal top = segment.top() + (segment.height() - block) / 2;
         const QPointF center{segment.center().x(), top + 12};
 
-        painter.save();
-        painter.translate(center);
-        painter.scale(scale, scale);
-        if (active || hovered) {
-            if (active) {
-                PaintShadow(painter, QRectF{-12, -12, 24, 24}, 12, 2, 40);
-            }
+        if (active) {
+            PaintShadow(painter, QRectF{center.x() - 12, center.y() - 12, 24, 24}, 12, 2, 40);
             painter.setPen(Qt::NoPen);
-            painter.setBrush(active ? f.accent : f.segmentDotHover);
-            painter.drawEllipse(QRectF{-12, -12, 24, 24});
+            painter.setBrush(f.accent);
+            painter.drawEllipse(center, 12.0, 12.0);
         }
         PaintSvg(
-            painter, QRectF{-9, -9, 18, 18}, Icons::kModes[std::min(i, 3)], "0 0 20 20",
-            active ? f.onAccent : f.textSecondary, 1.4);
-        painter.restore();
+            painter, QRectF{center.x() - 9, center.y() - 9, 18, 18}, Icons::kModes[std::min(i, 3)],
+            "0 0 20 20", active ? f.onAccent : (hovered ? f.text : f.textSecondary), 1.4);
 
         painter.setFont(label);
-        painter.setPen(active ? f.text : f.textSecondary);
+        painter.setPen(active || hovered ? f.text : f.textSecondary);
         painter.drawText(
             QRectF{segment.left() + 3, top + 27, segment.width() - 6, labelHeight},
             Qt::AlignHCenter | Qt::AlignTop | Qt::TextWordWrap, _items[i]);
@@ -1494,17 +1590,33 @@ void NoiseControl::mouseMoveEvent(QMouseEvent *event)
 
 void NoiseControl::mousePressEvent(QMouseEvent *event)
 {
-    const int index = IndexAt(event->position().toPoint());
-    if (event->button() == Qt::LeftButton && index >= 0 && index != _selected) {
-        SetSelected(index);
-        emit Activated(index);
+    // Held down: the segment greys; it is chosen when the button comes up over it.
+    if (event->button() == Qt::LeftButton) {
+        _pressed = IndexAt(event->position().toPoint());
+        update();
     }
     QWidget::mousePressEvent(event);
+}
+
+void NoiseControl::mouseReleaseEvent(QMouseEvent *event)
+{
+    if (event->button() == Qt::LeftButton) {
+        const int index = IndexAt(event->position().toPoint());
+        const bool choose = index >= 0 && index == _pressed && index != _selected;
+        _pressed = -1;
+        if (choose) {
+            SetSelected(index);
+            emit Activated(index);
+        }
+        update();
+    }
+    QWidget::mouseReleaseEvent(event);
 }
 
 void NoiseControl::leaveEvent(QEvent *event)
 {
     _hovered = -1;
+    _pressed = -1;
     update();
     QWidget::leaveEvent(event);
 }

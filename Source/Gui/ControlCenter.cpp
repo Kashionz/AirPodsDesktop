@@ -37,6 +37,7 @@
 #include <QVariantAnimation>
 #include <QVBoxLayout>
 
+#include "../Core/Settings.h"
 #include "AapStatus.h"
 #include "SettingsUi.h"
 #include "Theme.h"
@@ -111,6 +112,9 @@ constexpr auto kIconLatency = R"(<path d="M2 10h2.5l2-5 3 10 2.5-7 1.5 2H18"/>)"
 constexpr auto kIconMore = R"(<circle cx="3.5" cy="8" r="1.2" fill="currentColor" stroke="none"/><circle cx="8" cy="8" r="1.2" fill="currentColor" stroke="none"/><circle cx="12.5" cy="8" r="1.2" fill="currentColor" stroke="none"/>)";
 constexpr auto kIconDownload = R"(<path d="M8 2.5v7.5M4.8 7l3.2 3.2L11.2 7M3 13.2h10"/>)";
 constexpr auto kIconQuit = R"(<path d="M8 2v5.5"/><path d="M4.7 4.3a5 5 0 1 0 6.6 0"/>)";
+// The header's theme switch shows where a click takes it: a moon in light mode, a sun in dark.
+constexpr auto kIconMoon = R"(<path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/>)";
+constexpr auto kIconSun = R"(<circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/>)";
 // clang-format on
 
 } // namespace
@@ -139,7 +143,7 @@ protected:
 };
 
 //
-// A flat button: an icon in a 32px square (settings, more) or an accent text link.
+// A flat button: an icon in a 32px square (theme, more) or an accent text link.
 //
 class FlatButton : public QAbstractButton
 {
@@ -184,27 +188,33 @@ protected:
         painter.drawText(rect(), Qt::AlignCenter, text());
     }
 
+public:
+    void SetIcon(const char *icon)
+    {
+        _icon = icon;
+        update();
+    }
+
 private:
     const char *_icon;
 };
 
 //
-// The AirPods' name, how they are, and the way to the app's settings.
+// The AirPods' name, how they are, and a switch between light and dark.
 //
 class Header : public QWidget
 {
 public:
-    explicit Header(QWidget *parent)
-        : QWidget{parent}, _settings{new FlatButton{SettingsUi::Icons::kGeneral, this}}
+    explicit Header(QWidget *parent) : QWidget{parent}, _theme{new FlatButton{kIconMoon, this}}
     {
         QSizePolicy policy{QSizePolicy::Preferred, QSizePolicy::Fixed};
         policy.setHeightForWidth(true);
         setSizePolicy(policy);
     }
 
-    FlatButton *SettingsButton() const
+    FlatButton *ThemeButton() const
     {
-        return _settings;
+        return _theme;
     }
 
     void SetTexts(const QString &name, const QString &status, const QString &hint)
@@ -242,7 +252,7 @@ public:
 protected:
     void resizeEvent(QResizeEvent *) override
     {
-        _settings->setGeometry(width() - 32, (height() - 32) / 2, 32, 32);
+        _theme->setGeometry(width() - 32, (height() - 32) / 2, 32, 32);
     }
 
     void paintEvent(QPaintEvent *) override
@@ -290,7 +300,7 @@ private:
         return std::max(40, width - 2 - 10 - 32);
     }
 
-    FlatButton *_settings;
+    FlatButton *_theme;
     QString _name, _status, _hint;
 };
 
@@ -826,6 +836,7 @@ ControlCenter::ControlCenter(QWidget *parent)
     noiseLayout->setContentsMargins(10, 12, 10, 12);
     noiseLayout->setSpacing(8);
     noiseLayout->addWidget(_noiseHeader);
+    _noise->SetStyle(SettingsUi::NoiseControl::Style::ControlCenter);
     noiseLayout->addWidget(_noise);
 
     auto *footer = new QHBoxLayout;
@@ -854,9 +865,13 @@ ControlCenter::ControlCenter(QWidget *parent)
     TrayMenu::SetIcon(_actionAbout, SettingsUi::Icons::kAbout);
     TrayMenu::SetIcon(_actionQuit, kIconQuit);
 
-    connect(_header->SettingsButton(), &QAbstractButton::clicked, this, [this] {
-        hide();
-        emit AppSettingsRequested();
+    // Light or dark, saved like the settings window's Appearance choice; the popup stays open
+    // and every open window cross-fades into the new theme.
+    connect(_header->ThemeButton(), &QAbstractButton::clicked, this, [] {
+        const bool dark = Theme::Manager::Instance().IsDark();
+        Theme::CrossFadeToMode(dark ? Theme::Mode::Light : Theme::Mode::Dark);
+        Core::Settings::ModifiableAccess()->appearance_mode =
+            dark ? Core::Settings::AppearanceMode::Light : Core::Settings::AppearanceMode::Dark;
     });
     connect(_settingsLink, &QAbstractButton::clicked, this, [this] {
         hide();
@@ -983,8 +998,7 @@ void ControlCenter::Retranslate()
 {
     _settingsLink->setText(tr("AirPods settings…"));
     _settingsLink->setAccessibleName(_settingsLink->text());
-    _header->SettingsButton()->setAccessibleName(tr("AirPodsDesktop settings"));
-    _header->SettingsButton()->setToolTip(_header->SettingsButton()->accessibleName());
+    UpdateThemeButton();
     _more->setAccessibleName(tr("More"));
     _more->setToolTip(_more->accessibleName());
     _toggles->At(0)->setText(tr("Conversation awareness"));
@@ -1138,9 +1152,19 @@ void ControlCenter::Refresh()
     Relayout();
 }
 
+void ControlCenter::UpdateThemeButton()
+{
+    const bool dark = Theme::Manager::Instance().IsDark();
+    auto *button = _header->ThemeButton();
+    button->SetIcon(dark ? kIconSun : kIconMoon);
+    button->setAccessibleName(dark ? tr("Switch to light mode") : tr("Switch to dark mode"));
+    button->setToolTip(button->accessibleName());
+}
+
 void ControlCenter::ApplyTheme()
 {
     const auto f = Fluent::Current();
+    UpdateThemeButton();
     setStyleSheet(
         QStringLiteral("QWidget#controlCenter { font-family: %1; }").arg(Theme::SystemUiFontCss()));
     _notice->setStyleSheet(

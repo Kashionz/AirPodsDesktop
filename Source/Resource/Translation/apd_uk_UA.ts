@@ -108,10 +108,6 @@ Enjoy it all.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>AirPodsDesktop settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>More</source>
         <translation type="unfinished"></translation>
     </message>
@@ -227,31 +223,19 @@ Enjoy it all.</source>
         <source>Quick connect</source>
         <translation>Швидке підключення</translation>
     </message>
+    <message>
+        <source>Switch to light mode</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch to dark mode</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>Gui::MainWindow</name>
     <message>
-        <source>Off</source>
-        <translation>Вимк.</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Прозо­рість</translation>
-    </message>
-    <message>
-        <source>Adaptive</source>
-        <translation>Адап­тивний</translation>
-    </message>
-    <message>
-        <source>Noise cancellation</source>
-        <translation>Шумо­заглушення</translation>
-    </message>
-    <message>
         <source>Choose your AirPods</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Noise control · %1</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

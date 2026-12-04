@@ -66,10 +66,6 @@ struct MainWindowPresentation {
     BatteryPresentation caseBattery;
     // The advertised color code; it picks the device's own color render where one exists.
     Core::AppleCP::Color animationColor{Core::AppleCP::Color::White};
-    // The noise control strip: shown only while the AirPods report a listening mode over AAP.
-    std::optional<Core::Aap::ListeningMode> listeningMode;
-    // Why there is no listening mode: the strip then stays, dimmed, and says why.
-    Core::Aap::Availability aap{Core::Aap::Availability::NoBridge};
 
     bool operator==(const MainWindowPresentation &) const = default;
 };

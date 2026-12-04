@@ -564,127 +564,6 @@ private Q_SLOTS:
         theme.SetMode(originalMode);
     }
 
-    void MainWindowShowsNoiseControlStrip()
-    {
-        Core::AirPods::State state;
-        state.model = Core::AirPods::Model::AirPods_5;
-        state.displayName = QStringLiteral("AirPods 5");
-        state.pods.left.battery = 80;
-        state.pods.right.battery = 70;
-        state.caseBox.battery = 50;
-
-        auto &theme = Gui::Theme::Manager::Instance();
-        const auto originalMode = theme.CurrentMode();
-        const auto outputDir = QStringLiteral(APD_BINARY_DIR "/UiValidation");
-        QVERIFY(QDir{}.mkpath(outputDir));
-
-        for (const auto mode : {Gui::Theme::Mode::Light, Gui::Theme::Mode::Dark}) {
-            theme.SetMode(mode);
-            Gui::MainWindow window;
-            auto *strip = window.findChild<Gui::Widget::SegmentedControl *>();
-            QVERIFY(strip != nullptr);
-
-            // Without AAP there is no listening mode: the strip stays, dimmed, and says why.
-            window.UpdateState(state);
-            window.Show();
-            QVERIFY(QTest::qWaitForWindowExposed(&window));
-            QTRY_VERIFY(strip->isVisible());
-            QVERIFY(!strip->isEnabled());
-            QVERIFY(!strip->toolTip().isEmpty());
-
-            state.controls.listeningMode = Core::Aap::ListeningMode::Adaptive;
-            state.aap = Core::Aap::Availability::Ready;
-            window.UpdateState(state);
-            QTRY_VERIFY(strip->isEnabled());
-            // The order every surface uses: Off, Noise cancellation, Transparency, Adaptive.
-            QCOMPARE(strip->Selected(), std::optional<int>{3});
-            // Inside the window and clear of the battery rows above it.
-            QVERIFY(window.rect().contains(strip->geometry()));
-            for (const char *name : {"podsBatteryContainer", "caseBatteryContainer"}) {
-                auto *row = window.findChild<QWidget *>(name);
-                QVERIFY(row != nullptr);
-                QVERIFY(!row->geometry().intersects(strip->geometry()));
-            }
-
-            QSignalSpy requested{&window, &Gui::MainWindow::ListeningModeRequested};
-            const QPoint secondSegment{strip->width() * 28 / 100, strip->height() / 2};
-            QTest::mouseClick(strip, Qt::LeftButton, {}, secondSegment);
-            QCOMPARE(requested.count(), 1);
-            QCOMPARE(
-                requested.at(0).at(0).value<Core::Aap::ListeningMode>(),
-                Core::Aap::ListeningMode::NoiseCancellation);
-
-            QVERIFY(window.grab().save(
-                outputDir +
-                QString{"/noise-control-%1.png"}.arg(theme.IsDark() ? "dark" : "light")));
-            window.close();
-            state.controls.listeningMode.reset();
-        }
-        theme.SetMode(originalMode);
-    }
-
-    void NoiseControlStripFitsEveryLanguage()
-    {
-        Core::AirPods::State state;
-        state.model = Core::AirPods::Model::AirPods_5;
-        state.displayName = QStringLiteral("AirPods 5");
-        state.pods.left.battery = 80;
-        state.pods.right.battery = 70;
-        state.controls.listeningMode = Core::Aap::ListeningMode::NoiseCancellation;
-
-        const QStringList locales{"bg_BG", "de_DE", "es_ES", "fa_IR", "fr_FR", "id_ID",
-                                  "it_IT", "ja_JP", "ko_KR", "pl_PL", "pt_BR", "pt_PT",
-                                  "ru_RU", "tr_TR", "uk_UA", "zh_CN", "zh_TW"};
-        QList<QImage> strips;
-        QStringList overflowing;
-        for (const auto &name : locales) {
-            const QLocale locale{name};
-            Gui::Theme::ApplyApplicationTypography(locale);
-            QTranslator translator;
-            QVERIFY2(
-                translator.load(
-                    locale, "apd", "_", QCoreApplication::applicationDirPath() + "/translations"),
-                qPrintable(name));
-            QVERIFY(QCoreApplication::installTranslator(&translator));
-            {
-                Gui::MainWindow window;
-                window.UpdateState(state);
-                window.Show();
-                QVERIFY(QTest::qWaitForWindowExposed(&window));
-                auto *strip = window.findChild<Gui::Widget::SegmentedControl *>();
-                QVERIFY(strip != nullptr);
-                QTRY_VERIFY(strip->isVisible());
-                if (!strip->LabelsFit()) {
-                    overflowing.push_back(name);
-                }
-                strips.push_back(strip->grab().toImage());
-                window.close();
-            }
-            QCoreApplication::removeTranslator(&translator);
-        }
-        Gui::Theme::ApplyApplicationTypography(QLocale{"en_US"});
-
-        // All strips in one picture, for review.
-        const int width = strips.front().width();
-        int height = 0;
-        for (const auto &image : strips) {
-            height += image.height() + 4;
-        }
-        QImage sheet{width, height, QImage::Format_ARGB32};
-        sheet.fill(Qt::white);
-        QPainter painter{&sheet};
-        int y = 0;
-        for (const auto &image : strips) {
-            painter.drawImage(0, y, image);
-            y += image.height() + 4;
-        }
-        painter.end();
-        QVERIFY(QDir{}.mkpath(QStringLiteral(APD_BINARY_DIR "/UiValidation")));
-        QVERIFY(
-            sheet.save(QStringLiteral(APD_BINARY_DIR "/UiValidation/noise-control-locales.png")));
-        QVERIFY2(overflowing.isEmpty(), qPrintable(overflowing.join(", ")));
-    }
-
     void MainWindowLaysOutHeaderLikeIOS()
     {
         // Proportions measured from the iOS sheet, scaled to the popup's 320 px width: a 24 px
@@ -2116,6 +1995,30 @@ private Q_SLOTS:
             conversationToggle, Qt::LeftButton, {}, QPoint{conversationToggle->width() / 2, 24});
         QCOMPARE(conversation.count(), 1);
         QCOMPARE(conversation.takeFirst().at(0).toBool(), false);
+
+        // The header's button switches between light and dark, and saves the choice.
+        auto &theme = Gui::Theme::Manager::Instance();
+        const auto originalMode = theme.CurrentMode();
+        theme.SetMode(Gui::Theme::Mode::Light);
+        QAbstractButton *themeButton = nullptr;
+        for (auto *button : center->findChildren<QAbstractButton *>()) {
+            if (button->accessibleName() == "Switch to dark mode") {
+                themeButton = button;
+            }
+        }
+        QVERIFY(themeButton != nullptr);
+        QTest::mouseClick(themeButton, Qt::LeftButton);
+        QVERIFY(theme.IsDark());
+        QCOMPARE(
+            Core::Settings::GetCurrent().appearance_mode, Core::Settings::AppearanceMode::Dark);
+        QCOMPARE(themeButton->accessibleName(), QString{"Switch to light mode"});
+        QVERIFY(center->isVisible()); // it stays open, redrawn in the new theme
+        // The old look fades out over the new one, then leaves.
+        QVERIFY(center->findChild<QWidget *>("apdThemeFade") != nullptr);
+        QTRY_VERIFY_WITH_TIMEOUT(center->findChild<QWidget *>("apdThemeFade") == nullptr, 2000);
+        QTest::mouseClick(themeButton, Qt::LeftButton);
+        QVERIFY(!theme.IsDark());
+        theme.SetMode(originalMode);
 
         // The overflow holds the update check, About and Quit.
         QAbstractButton *more = nullptr;

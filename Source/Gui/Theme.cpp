@@ -21,6 +21,8 @@
 #include <array>
 #include <cmath>
 #include <optional>
+#include <utility>
+#include <vector>
 
 #include <QAbstractNativeEventFilter>
 #include <QPointer>
@@ -31,6 +33,7 @@
 #include <QPainter>
 #include <QSettings>
 #include <QTimer>
+#include <QVariantAnimation>
 #include <QWidget>
 #include <QWindow>
 
@@ -1049,6 +1052,78 @@ bool Manager::eventFilter(QObject *watched, QEvent *event)
         }
     }
     return QObject::eventFilter(watched, event);
+}
+
+namespace {
+
+constexpr auto kThemeFadeName = "apdThemeFade";
+
+// A window's look from just before a theme change, fading out over its new look.
+class ThemeFade : public QWidget
+{
+public:
+    ThemeFade(QWidget *window, QPixmap snapshot)
+        : QWidget{window}, _snapshot{std::move(snapshot)}, _fade{new QVariantAnimation{this}}
+    {
+        setObjectName(kThemeFadeName);
+        setAttribute(Qt::WA_TransparentForMouseEvents);
+        setAttribute(Qt::WA_NoSystemBackground);
+        setGeometry(window->rect());
+        _fade->setDuration(300);
+        _fade->setEasingCurve(QEasingCurve::InOutQuad);
+        _fade->setStartValue(1.0);
+        _fade->setEndValue(0.0);
+        connect(_fade, &QVariantAnimation::valueChanged, this, [this](const QVariant &value) {
+            _opacity = value.toReal();
+            update();
+        });
+        connect(_fade, &QVariantAnimation::finished, this, &QObject::deleteLater);
+        raise();
+        show();
+        _fade->start();
+    }
+
+protected:
+    void paintEvent(QPaintEvent *) override
+    {
+        QPainter painter{this};
+        painter.setOpacity(_opacity);
+        painter.drawPixmap(rect(), _snapshot);
+    }
+
+private:
+    QPixmap _snapshot;
+    qreal _opacity{1};
+    QVariantAnimation *_fade;
+};
+
+} // namespace
+
+void CrossFadeToMode(Mode mode)
+{
+    auto &manager = Manager::Instance();
+    if (manager.CurrentMode() == mode) {
+        return;
+    }
+    // Every window as it looks now; a fade still running shows in its snapshot and gives way.
+    std::vector<std::pair<QPointer<QWidget>, QPixmap>> snapshots;
+    for (auto *window : QApplication::topLevelWidgets()) {
+        if (!window->isVisible() || window->isMinimized() || window->size().isEmpty()) {
+            continue;
+        }
+        snapshots.emplace_back(window, window->grab());
+        for (auto *fade :
+             window->findChildren<QWidget *>(kThemeFadeName, Qt::FindDirectChildrenOnly))
+        {
+            delete fade;
+        }
+    }
+    manager.SetMode(mode);
+    for (auto &[window, snapshot] : snapshots) {
+        if (!window.isNull()) {
+            new ThemeFade{window, std::move(snapshot)};
+        }
+    }
 }
 
 } // namespace Gui::Theme

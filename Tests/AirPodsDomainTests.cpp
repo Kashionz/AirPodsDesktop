@@ -1393,12 +1393,6 @@ void AirPodsDomainTests::PresentsMainWindowDeviceState()
     QCOMPARE(presentation.leftBattery.badge, Gui::BatteryBadge::Left);
     QCOMPARE(presentation.rightBattery.badge, Gui::BatteryBadge::Right);
     QVERIFY(!presentation.caseBattery.visible);
-    // Without AAP there is no listening mode, so no noise control strip.
-    QVERIFY(!presentation.listeningMode.has_value());
-
-    state.controls.listeningMode = Core::Aap::ListeningMode::Adaptive;
-    viewModel.UpdateState(state);
-    QCOMPARE(viewModel.Present().listeningMode, std::optional{Core::Aap::ListeningMode::Adaptive});
 }
 
 void AirPodsDomainTests::MergesMatchingPodBatteries()

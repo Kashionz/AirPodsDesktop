@@ -108,10 +108,6 @@ Enjoy it all.</source>
         <translation>AirPods 設定…</translation>
     </message>
     <message>
-        <source>AirPodsDesktop settings</source>
-        <translation>AirPodsDesktop 設定</translation>
-    </message>
-    <message>
         <source>More</source>
         <translation>更多</translation>
     </message>
@@ -227,32 +223,20 @@ Enjoy it all.</source>
         <source>Quick connect</source>
         <translation>快速連線</translation>
     </message>
+    <message>
+        <source>Switch to light mode</source>
+        <translation>切換為淺色模式</translation>
+    </message>
+    <message>
+        <source>Switch to dark mode</source>
+        <translation>切換為深色模式</translation>
+    </message>
 </context>
 <context>
     <name>Gui::MainWindow</name>
     <message>
-        <source>Off</source>
-        <translation>關閉</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>通透</translation>
-    </message>
-    <message>
-        <source>Adaptive</source>
-        <translation>自適應</translation>
-    </message>
-    <message>
-        <source>Noise cancellation</source>
-        <translation>降噪</translation>
-    </message>
-    <message>
         <source>Choose your AirPods</source>
         <translation>選擇你的 AirPods</translation>
-    </message>
-    <message>
-        <source>Noise control · %1</source>
-        <translation>噪音控制 · %1</translation>
     </message>
 </context>
 <context>

@@ -85,7 +85,6 @@ Q_SIGNALS:
     void PersonalizedVolumeRequested(bool enabled);
     void LowAudioLatencyRequested(bool enabled);
     void AirPodsSettingsRequested();
-    void AppSettingsRequested();
     void QuickConnectRequested();
     void RepairRequested();
     void BluetoothSettingsRequested();
@@ -103,6 +102,7 @@ private:
     void Refresh();
     void Retranslate();
     void ApplyTheme();
+    void UpdateThemeButton();
     void Relayout();
     void Place(const QRect &trayGeometry, const QPoint &fallback);
     void OpenOverflow();

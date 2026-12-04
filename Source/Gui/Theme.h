@@ -46,6 +46,11 @@ QString SystemUiFontCss();
 // Configure before the popup is first shown so its rounded surface can use per-pixel alpha.
 void ConfigurePopupSurface(QWidget *popup);
 
+// Switches to `mode` with a short cross-fade over every visible window: each one shows its old
+// look on top of the new one and lets it fade out. For a change the user makes while watching;
+// start-up uses Manager::SetMode directly.
+void CrossFadeToMode(Mode mode);
+
 //
 // Colour tokens for the whole application.
 //

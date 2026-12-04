@@ -171,7 +171,7 @@ AirPodsDesktop wears the Windows 11 Fluent system the shell already wears: a lig
 
 Surfaces are small, glanced at mid-task from the notification area, and dismissed. Density is compact Windows density (32px buttons, 48px rows, 12-14px labels), and the AirPods' state always leads before any control. Every surface holds connected, disconnected, partial (one pod in the case), charging, low-battery and AAP-unavailable states, in light and dark, with translated strings that run longer than English.
 
-One surface stays deliberately iOS: the case-open device popup (`MainWindow`) is a 32px-radius sheet on Apple's own system greys, with iOS battery pills and an iOS segmented control. It is recorded as it is; new tray surfaces join the Fluent side.
+One surface stays deliberately iOS: the case-open device popup (`MainWindow`) is a 32px-radius sheet on Apple's own system greys, with iOS battery pills; noise control lives in the Control Center, not here. It is recorded as it is; new tray surfaces join the Fluent side.
 
 **Key Characteristics:**
 - Fluent window and card layering; one hairline per card, no heavy chrome.
@@ -278,7 +278,7 @@ The iPhone battery widget, drawn in Fluent ink. Three 76px rings (left, right, c
 **Which battery drawing where.** Rings belong to the glance surfaces, the device popup and the Control Center, where the battery is the point of the surface. The settings window's device card uses a slim 3px bar under each figure, because there the battery is a header above settings, not the subject. Every drawing follows one rule: green, red at 20% or below when not charging, the word "Low" (or a "!" mark where there is no room for the word) next to a low figure, a bolt while charging.
 
 ### Noise Control (signature)
-A segmented control of the four listening modes with drawn iOS-style person icons. Track `segment-track`, sliding thumb `segment-thumb`; the chosen mode's icon sits in an accent-filled circle with a contrast glyph and its label goes 600. The thumb slides 220ms on `cubic-bezier(.16,1,.3,1)` (settings window: 300ms spring). Arrow keys move the choice. Becomes 2x2 when a label cannot fit. With no known mode (disconnected or AAP unavailable) the thumb and accent disc disappear and the card dims to 45%.
+A segmented control of the four listening modes with drawn iOS-style person icons. Track `segment-track`, sliding thumb `segment-thumb`; the chosen mode's icon sits in an accent-filled circle with a contrast glyph and its label goes 600. The thumb slides 220ms on `cubic-bezier(.16,1,.3,1)` (settings window: 300ms spring). Hover only darkens a mode's icon and label; a held segment greys (`#EDEDED` / `#262626`) and the mode is chosen on release. Arrow keys move the choice. Labels wrap between words, 12px stepping down to 10px until no word overflows. With no known mode (disconnected or AAP unavailable) the thumb and accent disc disappear and the card dims to 45%.
 
 ### Round Toggles
 Control Center's on/off settings: a 48px circle with a 20px drawn icon, name below, "On"/"Off" value below that. Off fills `toggle-off`, on fills the accent with contrast glyph; hover lightens, pressed darkens and scales the disc to 0.96.
@@ -290,7 +290,7 @@ The AAP-unavailable banner: notice amber, 10px radius, 12px text, a standard "Re
 The card that reports quick connect beside the tray belongs to the device popup's family, since the two often appear together: the popup's `sheet-surface`, the same 32px corners, title on the close button's row, 24px side margins so text clears the corners.
 
 ### Device Popup (iOS sheet)
-`MainWindow`: a 32px-radius sheet on `sheet-surface`, bold centered device name, Apple's animation or still scene, iOS battery pills (`sheet-battery` / `sheet-battery-alarm`, 4px border radius, `#8E8E93` / `#636366` outline), an iOS segmented control on the sheet greys. Slides in over 500ms `OutExpo`, out over 250ms `InCubic`; scene changes cross-fade 500ms `InOutSine`.
+`MainWindow`: a 32px-radius sheet on `sheet-surface`, bold centered device name, Apple's animation or still scene, iOS battery pills (`sheet-battery` / `sheet-battery-alarm`, 4px border radius, `#8E8E93` / `#636366` outline). Slides in over 500ms `OutExpo`, out over 250ms `InCubic`; scene changes cross-fade 500ms `InOutSine`.
 
 ## Do's and Don'ts
 
