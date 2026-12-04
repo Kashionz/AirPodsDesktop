@@ -102,6 +102,133 @@ Enjoy it all.</source>
     </message>
 </context>
 <context>
+    <name>Gui::ControlCenter</name>
+    <message>
+        <source>AirPods settings…</source>
+        <translation>AirPods 设置…</translation>
+    </message>
+    <message>
+        <source>AirPodsDesktop settings</source>
+        <translation>AirPodsDesktop 设置</translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation>更多</translation>
+    </message>
+    <message>
+        <source>Conversation awareness</source>
+        <translation>对话感知</translation>
+    </message>
+    <message>
+        <source>Personalized volume</source>
+        <translation>个性化音量</translation>
+    </message>
+    <message>
+        <source>Low audio latency</source>
+        <translation>低音频延迟</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation>开启</translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>关闭</translation>
+    </message>
+    <message>
+        <source>May cause a faint hiss</source>
+        <translation>可能会有轻微的嘶嘶声</translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation>检查更新</translation>
+    </message>
+    <message>
+        <source>Update to %1</source>
+        <translation>更新至 %1</translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>关于</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>退出</translation>
+    </message>
+    <message>
+        <source>Connected · %1</source>
+        <translation>已连接 · %1</translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation>已连接</translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation>蓝牙已关闭</translation>
+    </message>
+    <message>
+        <source>Not set up</source>
+        <translation>尚未设置</translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation>未连接</translation>
+    </message>
+    <message>
+        <source>Open the case or put on your AirPods</source>
+        <translation>打开充电盒盖或戴上 AirPods</translation>
+    </message>
+    <message>
+        <source>Battery</source>
+        <translation>电池</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>左</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>右</translation>
+    </message>
+    <message>
+        <source>Case</source>
+        <translation>电池仓</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation>电量低</translation>
+    </message>
+    <message>
+        <source>Open Bluetooth settings</source>
+        <translation>打开蓝牙设置</translation>
+    </message>
+    <message>
+        <source>Noise cancellation</source>
+        <translation>降噪</translation>
+    </message>
+    <message>
+        <source>Transparency</source>
+        <translation>通透</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>自适应</translation>
+    </message>
+    <message>
+        <source>Noise control</source>
+        <translation>噪声控制</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation>连接</translation>
+    </message>
+    <message>
+        <source>Quick connect</source>
+        <translation>快速连接</translation>
+    </message>
+</context>
+<context>
     <name>Gui::MainWindow</name>
     <message>
         <source>Off</source>
@@ -712,26 +839,6 @@ Enjoy it all.</source>
         <translation>充电中</translation>
     </message>
     <message>
-        <source>New version available!</source>
-        <translation>新版本可用！</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <translation>设置</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation>关于</translation>
-    </message>
-    <message>
-        <source>Quit</source>
-        <translation>退出</translation>
-    </message>
-    <message>
-        <source>Low audio latency (may cause hiss)</source>
-        <translation>低音频延迟</translation>
-    </message>
-    <message>
         <source>Choose a Bluetooth audio device in Settings first.</source>
         <translation>请先在设置中选择蓝牙音频设备。</translation>
     </message>
@@ -746,82 +853,6 @@ Enjoy it all.</source>
     <message>
         <source>Battery</source>
         <translation>电池</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>关闭</translation>
-    </message>
-    <message>
-        <source>Noise cancellation</source>
-        <translation>降噪</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>通透</translation>
-    </message>
-    <message>
-        <source>Adaptive</source>
-        <translation>自适应</translation>
-    </message>
-    <message>
-        <source>Noise control</source>
-        <translation>噪声控制</translation>
-    </message>
-    <message>
-        <source>Press and hold</source>
-        <translation>按住 AirPods</translation>
-    </message>
-    <message>
-        <source>Personalized volume</source>
-        <translation>个性化音量</translation>
-    </message>
-    <message>
-        <source>Conversation awareness</source>
-        <translation>对话感知</translation>
-    </message>
-    <message>
-        <source>Pause media when falling asleep</source>
-        <translation>入睡时暂停媒体</translation>
-    </message>
-    <message>
-        <source>Accessibility</source>
-        <translation>辅助功能</translation>
-    </message>
-    <message>
-        <source>Noise cancellation with one AirPod</source>
-        <translation>单只 AirPods 降噪</translation>
-    </message>
-    <message>
-        <source>Tone volume</source>
-        <translation>提示音音量</translation>
-    </message>
-    <message>
-        <source>Press and hold duration</source>
-        <translation>按住时长</translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation>默认</translation>
-    </message>
-    <message>
-        <source>Shorter</source>
-        <translation>较短</translation>
-    </message>
-    <message>
-        <source>Shortest</source>
-        <translation>最短</translation>
-    </message>
-    <message>
-        <source>Adaptive strength</source>
-        <translation>自适应强度</translation>
-    </message>
-    <message>
-        <source>Less noise (%1)</source>
-        <translation>噪声较少（%1）</translation>
-    </message>
-    <message>
-        <source>More noise (%1)</source>
-        <translation>噪声较多（%1）</translation>
     </message>
     <message>
         <source>Low battery</source>
@@ -860,16 +891,8 @@ Enjoy it all.</source>
         <translation>修复失败</translation>
     </message>
     <message>
-        <source>Listening</source>
-        <translation>聆听</translation>
-    </message>
-    <message>
         <source>Update to %1</source>
         <translation>更新至 %1</translation>
-    </message>
-    <message>
-        <source>Open the case or put on your AirPods</source>
-        <translation>打开充电盒盖或戴上 AirPods</translation>
     </message>
     <message>
         <source>Connecting…</source>
@@ -884,24 +907,12 @@ Enjoy it all.</source>
         <translation>Windows 无法连接。请在这台电脑附近把 AirPods 从充电盒取出，再点一次图标。</translation>
     </message>
     <message>
-        <source>Repair noise control and 1% battery levels…</source>
-        <translation>修复降噪控制与 1% 精确电量…</translation>
-    </message>
-    <message>
-        <source>Open Bluetooth settings</source>
-        <translation>打开蓝牙设置</translation>
-    </message>
-    <message>
         <source>Your left AirPod is at %1%.</source>
         <translation>你的左耳 AirPod 电量剩 %1%。</translation>
     </message>
     <message>
         <source>Your right AirPod is at %1%.</source>
         <translation>你的右耳 AirPod 电量剩 %1%。</translation>
-    </message>
-    <message>
-        <source>Another Bluetooth driver, for example from Windows Update, replaced the one that noise control and 1% battery levels need. Choose Repair in the tray menu or in Settings.</source>
-        <translation>其他蓝牙驱动程序（例如 Windows 更新安装的）替换了降噪控制与 1% 精确电量需要的驱动程序。请在托盘菜单或设置中选择“修复”。</translation>
     </message>
     <message>
         <source>Quick connect is off. Turn it on in Settings › Connection.</source>
@@ -914,6 +925,10 @@ Enjoy it all.</source>
     <message>
         <source>Restart Windows and try again. If it still fails, reinstall the Bluetooth helper; the details are in the logs folder under Settings › General.</source>
         <translation>请重新启动 Windows 后再试一次。如果仍然失败，请重新安装蓝牙辅助程序；详细信息在“设置 › 常规”的日志文件夹中。</translation>
+    </message>
+    <message>
+        <source>Another Bluetooth driver, for example from Windows Update, replaced the one that noise control and 1% battery levels need. Choose Repair in the Control Center or in Settings.</source>
+        <translation>其他蓝牙驱动程序（例如 Windows 更新安装的）替换了降噪控制与 1% 精确电量需要的驱动程序。请在控制中心或设置中选择“修复”。</translation>
     </message>
 </context>
 <context>

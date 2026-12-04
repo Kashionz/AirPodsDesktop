@@ -102,6 +102,133 @@ Keyfini çıkarın.</translation>
     </message>
 </context>
 <context>
+    <name>Gui::ControlCenter</name>
+    <message>
+        <source>AirPods settings…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AirPodsDesktop settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Conversation awareness</source>
+        <translation>Konuşma Farkındalığı</translation>
+    </message>
+    <message>
+        <source>Personalized volume</source>
+        <translation>Kişiselleştirilmiş Ses Düzeyi</translation>
+    </message>
+    <message>
+        <source>Low audio latency</source>
+        <translation>Düşük ses gecikmesi</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Kapalı</translation>
+    </message>
+    <message>
+        <source>May cause a faint hiss</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Hakkında</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Çıkış</translation>
+    </message>
+    <message>
+        <source>Connected · %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not set up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the case or put on your AirPods</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Battery</source>
+        <translation>Pil</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Sol</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Sağ</translation>
+    </message>
+    <message>
+        <source>Case</source>
+        <translation>Kutu</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open Bluetooth settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Noise cancellation</source>
+        <translation>Gürültü Engelleme</translation>
+    </message>
+    <message>
+        <source>Transparency</source>
+        <translation>Şeffaflık</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Uyarla­nabilir</translation>
+    </message>
+    <message>
+        <source>Noise control</source>
+        <translation>Gürültü Kontrolü</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quick connect</source>
+        <translation>Hızlı bağlantı</translation>
+    </message>
+</context>
+<context>
     <name>Gui::MainWindow</name>
     <message>
         <source>Off</source>
@@ -712,22 +839,6 @@ Keyfini çıkarın.</translation>
         <translation>şarj oluyor</translation>
     </message>
     <message>
-        <source>New version available!</source>
-        <translation>Yeni sürüm mevcut!</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <translation>Ayarlar</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation>Hakkında</translation>
-    </message>
-    <message>
-        <source>Quit</source>
-        <translation>Çıkış</translation>
-    </message>
-    <message>
         <source>Choose a Bluetooth audio device in Settings first.</source>
         <translation>Önce Ayarlar&apos;dan bir Bluetooth ses cihazı seçin.</translation>
     </message>
@@ -740,88 +851,8 @@ Keyfini çıkarın.</translation>
         <translation>Hızlı bağlantı</translation>
     </message>
     <message>
-        <source>Low audio latency (may cause hiss)</source>
-        <translation>Düşük ses gecikmesi (dip sese neden olabilir)</translation>
-    </message>
-    <message>
         <source>Battery</source>
         <translation>Pil</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Kapalı</translation>
-    </message>
-    <message>
-        <source>Noise cancellation</source>
-        <translation>Gürültü Engelleme</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Şeffaflık</translation>
-    </message>
-    <message>
-        <source>Adaptive</source>
-        <translation>Uyarlanabilir</translation>
-    </message>
-    <message>
-        <source>Noise control</source>
-        <translation>Gürültü Kontrolü</translation>
-    </message>
-    <message>
-        <source>Press and hold</source>
-        <translation>Basılı Tutma</translation>
-    </message>
-    <message>
-        <source>Personalized volume</source>
-        <translation>Kişiselleştirilmiş Ses Düzeyi</translation>
-    </message>
-    <message>
-        <source>Conversation awareness</source>
-        <translation>Konuşma Farkındalığı</translation>
-    </message>
-    <message>
-        <source>Pause media when falling asleep</source>
-        <translation>Uykuya dalınca ortamı duraklat</translation>
-    </message>
-    <message>
-        <source>Accessibility</source>
-        <translation>Erişilebilirlik</translation>
-    </message>
-    <message>
-        <source>Noise cancellation with one AirPod</source>
-        <translation>Tek AirPod ile Gürültü Engelleme</translation>
-    </message>
-    <message>
-        <source>Tone volume</source>
-        <translation>Ton Ses Düzeyi</translation>
-    </message>
-    <message>
-        <source>Press and hold duration</source>
-        <translation>Basılı Tutma Süresi</translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation>Varsayılan</translation>
-    </message>
-    <message>
-        <source>Shorter</source>
-        <translation>Daha Kısa</translation>
-    </message>
-    <message>
-        <source>Shortest</source>
-        <translation>En Kısa</translation>
-    </message>
-    <message>
-        <source>Adaptive strength</source>
-        <translation>Uyarlanabilir Güç</translation>
-    </message>
-    <message>
-        <source>Less noise (%1)</source>
-        <translation>Daha az gürültü (%1)</translation>
-    </message>
-    <message>
-        <source>More noise (%1)</source>
-        <translation>Daha fazla gürültü (%1)</translation>
     </message>
     <message>
         <source>Low battery</source>
@@ -860,15 +891,7 @@ Keyfini çıkarın.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Listening</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Update to %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open the case or put on your AirPods</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -884,23 +907,11 @@ Keyfini çıkarın.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Repair noise control and 1% battery levels…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open Bluetooth settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Your left AirPod is at %1%.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Your right AirPod is at %1%.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Another Bluetooth driver, for example from Windows Update, replaced the one that noise control and 1% battery levels need. Choose Repair in the tray menu or in Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -913,6 +924,10 @@ Keyfini çıkarın.</translation>
     </message>
     <message>
         <source>Restart Windows and try again. If it still fails, reinstall the Bluetooth helper; the details are in the logs folder under Settings › General.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Another Bluetooth driver, for example from Windows Update, replaced the one that noise control and 1% battery levels need. Choose Repair in the Control Center or in Settings.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

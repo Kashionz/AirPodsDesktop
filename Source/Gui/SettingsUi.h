@@ -104,6 +104,8 @@ void PaintSvg(
 QPixmap SvgPixmap(
     const QString &body, const QString &viewBox, const QColor &color, qreal strokeWidth,
     const QSize &size, qreal dpr);
+// A soft drop shadow for a rounded surface, drawn in rings within `spread` pixels around it.
+void PaintShadow(QPainter &painter, const QRectF &surface, qreal radius, int spread, int alpha);
 
 // A rounded card: the prototype's #FDFDFD surface with a 1px border and 6px corners.
 QFrame *MakeCard(QWidget *parent);

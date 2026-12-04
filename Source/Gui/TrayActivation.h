@@ -22,9 +22,10 @@
 
 namespace Gui {
 
-enum class TrayActivationAction { None, ShowMainWindow, QuickConnect };
+enum class TrayActivationAction { None, ShowMainWindow, QuickConnect, ShowControlCenter };
 
 // A single click acts immediately. Other left-button activation events do not open another window.
+// A right-click opens the Control Center, which replaces the tray's menu.
 inline TrayActivationAction
 GetTrayActivationAction(QSystemTrayIcon::ActivationReason reason, bool quickConnectEnabled)
 {
@@ -34,6 +35,8 @@ GetTrayActivationAction(QSystemTrayIcon::ActivationReason reason, bool quickConn
                                    : TrayActivationAction::ShowMainWindow;
     case QSystemTrayIcon::MiddleClick:
         return TrayActivationAction::ShowMainWindow;
+    case QSystemTrayIcon::Context:
+        return TrayActivationAction::ShowControlCenter;
     default:
         return TrayActivationAction::None;
     }

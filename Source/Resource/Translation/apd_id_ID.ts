@@ -102,6 +102,133 @@ Selamat menikmati.</translation>
     </message>
 </context>
 <context>
+    <name>Gui::ControlCenter</name>
+    <message>
+        <source>AirPods settings…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AirPodsDesktop settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Conversation awareness</source>
+        <translation>Kesadaran Percakapan</translation>
+    </message>
+    <message>
+        <source>Personalized volume</source>
+        <translation>Volume yang Dipersonalisasi</translation>
+    </message>
+    <message>
+        <source>Low audio latency</source>
+        <translation>Latensi audio rendah</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>Mati</translation>
+    </message>
+    <message>
+        <source>May cause a faint hiss</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>Tentang</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>Keluar</translation>
+    </message>
+    <message>
+        <source>Connected · %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not set up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the case or put on your AirPods</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Battery</source>
+        <translation>Baterai</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>Kiri</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>Kanan</translation>
+    </message>
+    <message>
+        <source>Case</source>
+        <translation>Case</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open Bluetooth settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Noise cancellation</source>
+        <translation>Peredam Bising</translation>
+    </message>
+    <message>
+        <source>Transparency</source>
+        <translation>Transparansi</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>Adaptif</translation>
+    </message>
+    <message>
+        <source>Noise control</source>
+        <translation>Kontrol Bising</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quick connect</source>
+        <translation>Koneksi cepat</translation>
+    </message>
+</context>
+<context>
     <name>Gui::MainWindow</name>
     <message>
         <source>Off</source>
@@ -712,26 +839,6 @@ Selamat menikmati.</translation>
         <translation>mengisi daya</translation>
     </message>
     <message>
-        <source>New version available!</source>
-        <translation>Versi baru tersedia!</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <translation>Pengaturan</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation>Tentang</translation>
-    </message>
-    <message>
-        <source>Quit</source>
-        <translation>Keluar</translation>
-    </message>
-    <message>
-        <source>Low audio latency (may cause hiss)</source>
-        <translation>Latensi audio rendah (dapat menimbulkan desis)</translation>
-    </message>
-    <message>
         <source>Choose a Bluetooth audio device in Settings first.</source>
         <translation>Pilih perangkat audio Bluetooth di Pengaturan terlebih dahulu.</translation>
     </message>
@@ -746,82 +853,6 @@ Selamat menikmati.</translation>
     <message>
         <source>Battery</source>
         <translation>Baterai</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>Mati</translation>
-    </message>
-    <message>
-        <source>Noise cancellation</source>
-        <translation>Peredam Bising</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>Transparansi</translation>
-    </message>
-    <message>
-        <source>Adaptive</source>
-        <translation>Adaptif</translation>
-    </message>
-    <message>
-        <source>Noise control</source>
-        <translation>Kontrol Bising</translation>
-    </message>
-    <message>
-        <source>Press and hold</source>
-        <translation>Tekan dan tahan</translation>
-    </message>
-    <message>
-        <source>Personalized volume</source>
-        <translation>Volume yang Dipersonalisasi</translation>
-    </message>
-    <message>
-        <source>Conversation awareness</source>
-        <translation>Kesadaran Percakapan</translation>
-    </message>
-    <message>
-        <source>Pause media when falling asleep</source>
-        <translation>Jeda media saat tertidur</translation>
-    </message>
-    <message>
-        <source>Accessibility</source>
-        <translation>Aksesibilitas</translation>
-    </message>
-    <message>
-        <source>Noise cancellation with one AirPod</source>
-        <translation>Peredam Bising dengan Satu AirPod</translation>
-    </message>
-    <message>
-        <source>Tone volume</source>
-        <translation>Volume Nada</translation>
-    </message>
-    <message>
-        <source>Press and hold duration</source>
-        <translation>Durasi Tekan dan Tahan</translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation>Default</translation>
-    </message>
-    <message>
-        <source>Shorter</source>
-        <translation>Lebih Pendek</translation>
-    </message>
-    <message>
-        <source>Shortest</source>
-        <translation>Terpendek</translation>
-    </message>
-    <message>
-        <source>Adaptive strength</source>
-        <translation>Kekuatan Adaptif</translation>
-    </message>
-    <message>
-        <source>Less noise (%1)</source>
-        <translation>Lebih sedikit bising (%1)</translation>
-    </message>
-    <message>
-        <source>More noise (%1)</source>
-        <translation>Lebih banyak bising (%1)</translation>
     </message>
     <message>
         <source>Low battery</source>
@@ -860,15 +891,7 @@ Selamat menikmati.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Listening</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Update to %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open the case or put on your AirPods</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -884,23 +907,11 @@ Selamat menikmati.</translation>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Repair noise control and 1% battery levels…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open Bluetooth settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Your left AirPod is at %1%.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Your right AirPod is at %1%.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Another Bluetooth driver, for example from Windows Update, replaced the one that noise control and 1% battery levels need. Choose Repair in the tray menu or in Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -913,6 +924,10 @@ Selamat menikmati.</translation>
     </message>
     <message>
         <source>Restart Windows and try again. If it still fails, reinstall the Bluetooth helper; the details are in the logs folder under Settings › General.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Another Bluetooth driver, for example from Windows Update, replaced the one that noise control and 1% battery levels need. Choose Repair in the Control Center or in Settings.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

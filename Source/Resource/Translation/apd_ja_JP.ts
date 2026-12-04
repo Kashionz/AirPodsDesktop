@@ -102,6 +102,133 @@ Enjoy it all.</source>
     </message>
 </context>
 <context>
+    <name>Gui::ControlCenter</name>
+    <message>
+        <source>AirPods settings…</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>AirPodsDesktop settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>More</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Conversation awareness</source>
+        <translation>会話感知</translation>
+    </message>
+    <message>
+        <source>Personalized volume</source>
+        <translation>パーソナライズされた音量</translation>
+    </message>
+    <message>
+        <source>Low audio latency</source>
+        <translation>低遅延モード</translation>
+    </message>
+    <message>
+        <source>On</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Off</source>
+        <translation>オフ</translation>
+    </message>
+    <message>
+        <source>May cause a faint hiss</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check for updates</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Update to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>About</source>
+        <translation>情報</translation>
+    </message>
+    <message>
+        <source>Quit</source>
+        <translation>終了</translation>
+    </message>
+    <message>
+        <source>Connected · %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bluetooth is off</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not set up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Not connected</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open the case or put on your AirPods</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Battery</source>
+        <translation>バッテリー</translation>
+    </message>
+    <message>
+        <source>Left</source>
+        <translation>左</translation>
+    </message>
+    <message>
+        <source>Right</source>
+        <translation>右</translation>
+    </message>
+    <message>
+        <source>Case</source>
+        <translation>ケース</translation>
+    </message>
+    <message>
+        <source>Low</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Open Bluetooth settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Noise cancellation</source>
+        <translation>ノイズキャンセリング</translation>
+    </message>
+    <message>
+        <source>Transparency</source>
+        <translation>外部音取り込み</translation>
+    </message>
+    <message>
+        <source>Adaptive</source>
+        <translation>適応型</translation>
+    </message>
+    <message>
+        <source>Noise control</source>
+        <translation>ノイズコントロール</translation>
+    </message>
+    <message>
+        <source>Connect</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Quick connect</source>
+        <translation>クイック接続</translation>
+    </message>
+</context>
+<context>
     <name>Gui::MainWindow</name>
     <message>
         <source>Off</source>
@@ -712,26 +839,6 @@ Enjoy it all.</source>
         <translation>充電中</translation>
     </message>
     <message>
-        <source>New version available!</source>
-        <translation>新しいバージョンが利用可能です！</translation>
-    </message>
-    <message>
-        <source>Settings</source>
-        <translation>設定</translation>
-    </message>
-    <message>
-        <source>About</source>
-        <translation>情報</translation>
-    </message>
-    <message>
-        <source>Quit</source>
-        <translation>終了</translation>
-    </message>
-    <message>
-        <source>Low audio latency (may cause hiss)</source>
-        <translation>低遅延モード（ノイズが発生する場合があります）</translation>
-    </message>
-    <message>
         <source>Choose a Bluetooth audio device in Settings first.</source>
         <translation>まず設定で Bluetooth オーディオデバイスを選択してください。</translation>
     </message>
@@ -746,82 +853,6 @@ Enjoy it all.</source>
     <message>
         <source>Battery</source>
         <translation>バッテリー</translation>
-    </message>
-    <message>
-        <source>Off</source>
-        <translation>オフ</translation>
-    </message>
-    <message>
-        <source>Noise cancellation</source>
-        <translation>ノイズキャンセリング</translation>
-    </message>
-    <message>
-        <source>Transparency</source>
-        <translation>外部音取り込み</translation>
-    </message>
-    <message>
-        <source>Adaptive</source>
-        <translation>適応型</translation>
-    </message>
-    <message>
-        <source>Noise control</source>
-        <translation>ノイズコントロール</translation>
-    </message>
-    <message>
-        <source>Press and hold</source>
-        <translation>長押し</translation>
-    </message>
-    <message>
-        <source>Personalized volume</source>
-        <translation>パーソナライズされた音量</translation>
-    </message>
-    <message>
-        <source>Conversation awareness</source>
-        <translation>会話感知</translation>
-    </message>
-    <message>
-        <source>Pause media when falling asleep</source>
-        <translation>眠りにつくとメディアを一時停止</translation>
-    </message>
-    <message>
-        <source>Accessibility</source>
-        <translation>アクセシビリティ</translation>
-    </message>
-    <message>
-        <source>Noise cancellation with one AirPod</source>
-        <translation>片耳でのノイズキャンセリング</translation>
-    </message>
-    <message>
-        <source>Tone volume</source>
-        <translation>トーンの音量</translation>
-    </message>
-    <message>
-        <source>Press and hold duration</source>
-        <translation>長押しの継続時間</translation>
-    </message>
-    <message>
-        <source>Default</source>
-        <translation>デフォルト</translation>
-    </message>
-    <message>
-        <source>Shorter</source>
-        <translation>短く</translation>
-    </message>
-    <message>
-        <source>Shortest</source>
-        <translation>最短</translation>
-    </message>
-    <message>
-        <source>Adaptive strength</source>
-        <translation>適応型の強さ</translation>
-    </message>
-    <message>
-        <source>Less noise (%1)</source>
-        <translation>ノイズ少なめ（%1）</translation>
-    </message>
-    <message>
-        <source>More noise (%1)</source>
-        <translation>ノイズ多め（%1）</translation>
     </message>
     <message>
         <source>Low battery</source>
@@ -860,15 +891,7 @@ Enjoy it all.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Listening</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Update to %1</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open the case or put on your AirPods</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -884,23 +907,11 @@ Enjoy it all.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Repair noise control and 1% battery levels…</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Open Bluetooth settings</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Your left AirPod is at %1%.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <source>Your right AirPod is at %1%.</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Another Bluetooth driver, for example from Windows Update, replaced the one that noise control and 1% battery levels need. Choose Repair in the tray menu or in Settings.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -913,6 +924,10 @@ Enjoy it all.</source>
     </message>
     <message>
         <source>Restart Windows and try again. If it still fails, reinstall the Bluetooth helper; the details are in the logs folder under Settings › General.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Another Bluetooth driver, for example from Windows Update, replaced the one that noise control and 1% battery levels need. Choose Repair in the Control Center or in Settings.</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

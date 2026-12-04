@@ -109,6 +109,8 @@ public:
     void SetAapAvailability(Core::Aap::Availability availability);
     // The repair the notice offered has finished (whatever the result).
     void AapRepairFinished();
+    // Checks for a newer version, as the About page's button does (the Control Center asks).
+    void CheckForUpdates();
 
 Q_SIGNALS:
     void ListeningModeRequested(Core::Aap::ListeningMode mode);
@@ -271,7 +273,6 @@ private:
     void UpdateCycleOrder();
     void UpdateTranslators();
     void SetUpdateCheck(UpdateCheck state);
-    void CheckForUpdates();
     void RestoreDefaults();
     void ConfirmUnbind();
     void Update(const Fields &fields, bool trigger);

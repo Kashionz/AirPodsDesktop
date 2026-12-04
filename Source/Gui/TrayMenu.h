@@ -21,8 +21,6 @@
 #include <QMenu>
 #include <QWidget>
 
-class QWidgetAction;
-
 namespace Gui {
 
 //
@@ -48,28 +46,6 @@ protected:
 private:
     void ApplyStyle();
     void PlaceBesideParent();
-};
-
-//
-// The AirPods at the top of the tray menu: their name and their battery, or why there is none.
-//
-class TrayMenuHeader : public QWidget
-{
-public:
-    explicit TrayMenuHeader(QWidget *parent = nullptr);
-
-    // Adds a header as the menu's first item and returns its action.
-    static QWidgetAction *AddTo(QMenu *menu, TrayMenuHeader *header);
-
-    void SetTexts(const QString &name, const QString &detail, bool connected);
-    QSize sizeHint() const override;
-
-protected:
-    void paintEvent(QPaintEvent *event) override;
-
-private:
-    QString _name, _detail;
-    bool _connected{false};
 };
 
 } // namespace Gui

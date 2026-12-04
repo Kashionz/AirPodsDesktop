@@ -122,7 +122,8 @@ QPainterPath EdgePath(const QRectF &rect, RowEdge edge, qreal radius)
     return path;
 }
 
-// A soft drop shadow for a rounded surface, drawn in rings within `spread` pixels around it.
+} // namespace
+
 void PaintShadow(QPainter &painter, const QRectF &surface, qreal radius, int spread, int alpha)
 {
     painter.save();
@@ -136,8 +137,6 @@ void PaintShadow(QPainter &painter, const QRectF &surface, qreal radius, int spr
     }
     painter.restore();
 }
-
-} // namespace
 
 //////////////////////////////////////////////////
 // Tokens

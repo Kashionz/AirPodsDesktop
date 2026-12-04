@@ -10,6 +10,7 @@
 #include <QFontDatabase>
 #include <QLabel>
 #include <QListWidget>
+#include <QMenu>
 #include <QRawFont>
 #include <QRadioButton>
 #include <QScrollArea>
@@ -36,6 +37,7 @@
 
 #include "Source/Core/QuickConnect.h"
 #include "Source/Core/SettingsRepository.h"
+#include "Source/Gui/ControlCenter.h"
 #include "Source/Gui/MainWindow.h"
 #include "Source/Gui/Widget/ActivityIndicator.h"
 #include "Source/Gui/Widget/Battery.h"
@@ -1971,88 +1973,212 @@ private Q_SLOTS:
         Gui::Theme::ApplyApplicationTypography(QLocale{"en_US"});
     }
 
-    void TrayMenuHasSmoothCorners()
+    void ControlCenterShowsTheAirPods()
     {
         auto backend = std::make_shared<Core::QuickConnect::NullBackend>();
         Core::QuickConnect::Controller quickConnect{backend};
         Gui::TrayIcon tray{[] { return 0; }, quickConnect};
-        auto *menu = tray.findChild<QMenu *>();
-        QVERIFY(menu != nullptr);
-        const auto actions = menu->actions();
-        const auto checkableAction =
-            std::find_if(actions.cbegin(), actions.cend(), [](const QAction *action) {
-                return action->isCheckable();
-            });
-        QVERIFY(checkableAction != actions.cend());
-        (*checkableAction)->setChecked(true);
+        auto *center = tray.findChild<Gui::ControlCenter *>();
+        QVERIFY(center != nullptr);
+        auto *noise = center->findChild<Gui::SettingsUi::NoiseControl *>();
+        QVERIFY(noise != nullptr);
+        const auto toggle = [center](const QString &name) -> QAbstractButton * {
+            for (auto *button : center->findChildren<QAbstractButton *>()) {
+                if (button->accessibleName() == name) {
+                    return button;
+                }
+            }
+            return nullptr;
+        };
+        auto *conversation = toggle("Conversation awareness");
+        auto *latency = toggle("Low audio latency");
+        QVERIFY(conversation != nullptr && latency != nullptr);
+
+        Core::AirPods::State state;
+        state.model = Core::AirPods::Model::AirPods_Pro_2;
+        state.displayName = "Taylor's AirPods Pro";
+        state.pods.left.battery = 78;
+        state.pods.right.battery = 79;
+        state.caseBox.battery = 9;
+        state.controls.listeningMode = Core::Aap::ListeningMode::NoiseCancellation;
+        state.controls.conversationAwareness = true;
+        state.controls.personalizedVolume = false;
+        state.aap = Core::Aap::Availability::Ready;
+
         auto &theme = Gui::Theme::Manager::Instance();
         const auto originalMode = theme.CurrentMode();
-        QDir{}.mkpath(QStringLiteral(APD_BINARY_DIR "/UiValidation"));
+        const QString dir = QStringLiteral(APD_BINARY_DIR "/UiValidation/");
+        QDir{}.mkpath(dir);
+        const QRect screen = QGuiApplication::primaryScreen()->availableGeometry();
+        const QPoint corner{screen.right() - 40, screen.bottom() + 20};
+
         for (const auto mode : {Gui::Theme::Mode::Light, Gui::Theme::Mode::Dark}) {
             theme.SetMode(mode);
-            tray.ShowContextMenu(QPoint{100, 100});
-            QVERIFY(QTest::qWaitForWindowExposed(menu));
-            for (const bool last : {false, true}) {
-                if (last) {
-                    menu->setActiveAction(menu->actions().last());
-                }
-                else {
-                    QTest::keyClick(menu, Qt::Key_Down);
-                }
-                QVERIFY(menu->activeAction() != nullptr);
-                VerifySmoothPopupCorners(
-                    menu, QString{"tray-menu-%1-%2.png"}
-                              .arg(theme.IsDark() ? "dark" : "light")
-                              .arg(last ? "last" : "first"));
+            const QString suffix = theme.IsDark() ? "dark" : "light";
+
+            // Connected, with the AirPods' own settings.
+            tray.SetAapAvailability(Core::Aap::Availability::Ready);
+            tray.UpdateState(state);
+            // Opened once and kept open: it follows the theme and the AirPods while it shows.
+            // (Opening it again from a test that is not the foreground app would be refused
+            // activation, and Windows closes a popup it does not activate.)
+            if (!center->isVisible()) {
+                tray.ShowContextMenu(corner);
+                QVERIFY(QTest::qWaitForWindowExposed(center));
             }
-            QTest::keyClick(menu, Qt::Key_Escape);
-            QTRY_VERIFY(!menu->isVisible());
+            QTest::qWait(450); // the rings fill and the popup settles
+            QVERIFY(noise->isEnabled());
+            QVERIFY(conversation->isEnabled() && conversation->isChecked());
+            // Above the taskbar, its surface 12px from the screen's edges (16px of shadow).
+            QCOMPARE(center->width(), 360 + 32);
+            QCOMPARE(center->geometry().bottom() - 16, screen.bottom() - 12);
+            QCOMPARE(center->geometry().right() - 16, screen.right() - 12);
+            QVERIFY(center->grab().save(dir + "control-center-" + suffix + ".png"));
+
+            // One pod low and the case charging.
+            auto charging = state;
+            charging.pods.right.battery = 15;
+            charging.caseBox.isCharging = true;
+            tray.UpdateState(charging);
+            QTest::qWait(450);
+            QVERIFY(center->grab().save(dir + "control-center-charging-" + suffix + ".png"));
+            tray.UpdateState(state);
+
+            // The helper's radio taken: a notice with the repair; noise control waits.
+            tray.SetAapAvailability(Core::Aap::Availability::RadioTaken);
+            QCoreApplication::processEvents();
+            auto *notice = center->findChild<QWidget *>("controlCenterNotice");
+            QVERIFY(notice != nullptr && notice->isVisible());
+            QVERIFY(!noise->isEnabled());
+            QVERIFY(!conversation->isEnabled());
+            QVERIFY(latency->isEnabled()); // this PC's own setting
+            QVERIFY(center->grab().save(dir + "control-center-noaap-" + suffix + ".png"));
+
+            // Away. Its height changes; the edge by the taskbar stays put.
+            tray.SetAapAvailability(Core::Aap::Availability::NoBridge);
+            tray.Disconnect();
+            QCoreApplication::processEvents();
+            QVERIFY(!notice->isVisible());
+            QCOMPARE(center->geometry().bottom() - 16, screen.bottom() - 12);
+            QVERIFY(center->grab().save(dir + "control-center-away-" + suffix + ".png"));
         }
+        center->hide();
+        QTRY_VERIFY(!center->isVisible());
         theme.SetMode(originalMode);
     }
 
-    void TraySubmenuKeepsAGapFromTheMenu()
+    void ControlCenterSendsWhatTheUserPicks()
     {
         auto backend = std::make_shared<Core::QuickConnect::NullBackend>();
         Core::QuickConnect::Controller quickConnect{backend};
         Gui::TrayIcon tray{[] { return 0; }, quickConnect};
-        auto *menu = tray.findChild<QMenu *>();
-        QVERIFY(menu != nullptr);
-        const QRect screen = QGuiApplication::primaryScreen()->availableGeometry();
-        // Near the left edge the submenu opens to the right; near the right edge, to the left.
-        for (const int x : {screen.left() + 20, screen.right() - 20}) {
-            tray.ShowContextMenu(QPoint{x, screen.top() + 40});
-            QVERIFY(QTest::qWaitForWindowExposed(menu));
-            QAction *submenuAction = nullptr;
-            for (QAction *action : menu->actions()) {
-                // The AirPods' submenus stay hidden without AAP; show one for the test.
-                if (action->menu() != nullptr) {
-                    action->setVisible(true);
-                    action->setEnabled(true);
-                    submenuAction = action;
-                    break;
-                }
+        auto *center = tray.findChild<Gui::ControlCenter *>();
+        QVERIFY(center != nullptr);
+        auto *noise = center->findChild<Gui::SettingsUi::NoiseControl *>();
+        QVERIFY(noise != nullptr);
+
+        Core::AirPods::State state;
+        state.model = Core::AirPods::Model::AirPods_Pro_2;
+        state.pods.left.battery = 50;
+        state.pods.right.battery = 50;
+        state.caseBox.battery = 50;
+        state.controls.listeningMode = Core::Aap::ListeningMode::NoiseCancellation;
+        state.controls.conversationAwareness = true;
+        state.aap = Core::Aap::Availability::Ready;
+        tray.SetAapAvailability(Core::Aap::Availability::Ready);
+        tray.UpdateState(state);
+
+        // A right-click on the icon opens it; another closes it.
+        auto *icon = tray.findChild<QSystemTrayIcon *>();
+        QVERIFY(icon != nullptr);
+        icon->activated(QSystemTrayIcon::Context);
+        QVERIFY(QTest::qWaitForWindowExposed(center));
+        QTest::qWait(250);
+
+        QSignalSpy modes{&tray, &Gui::TrayIcon::ListeningModeRequested};
+        // Four equal segments: the third is Transparency.
+        QTest::mouseClick(
+            noise, Qt::LeftButton, {}, QPoint{noise->width() * 5 / 8, noise->height() / 2});
+        QCOMPARE(modes.count(), 1);
+        QCOMPARE(
+            modes.takeFirst().at(0).value<Core::Aap::ListeningMode>(),
+            Core::Aap::ListeningMode::Transparency);
+
+        QSignalSpy conversation{&tray, &Gui::TrayIcon::ConversationAwarenessRequested};
+        QAbstractButton *conversationToggle = nullptr;
+        for (auto *button : center->findChildren<QAbstractButton *>()) {
+            if (button->accessibleName() == "Conversation awareness") {
+                conversationToggle = button;
             }
-            QVERIFY(submenuAction != nullptr);
-            auto *submenu = submenuAction->menu();
-            for (QAction *item : submenu->actions()) {
-                item->setVisible(true);
-                item->setEnabled(true);
-            }
-            QTest::mouseMove(menu, menu->actionGeometry(submenuAction).center());
-            menu->setActiveAction(submenuAction);
-            QTest::keyClick(menu, Qt::Key_Right);
-            QVERIFY(QTest::qWaitForWindowExposed(submenu));
-            // The surfaces sit 3 px inside each popup (TrayMenu's kMargin); 4 px between them.
-            const QRect outer = menu->geometry().adjusted(3, 3, -3, -3);
-            const QRect inner = submenu->geometry().adjusted(3, 3, -3, -3);
-            const int gap = inner.left() > outer.center().x() ? inner.left() - outer.right() - 1
-                                                              : outer.left() - inner.right() - 1;
-            QCOMPARE(gap, 4);
-            submenu->hide();
-            menu->hide();
-            QTRY_VERIFY(!menu->isVisible());
         }
+        QVERIFY(conversationToggle != nullptr);
+        QTest::mouseClick(
+            conversationToggle, Qt::LeftButton, {}, QPoint{conversationToggle->width() / 2, 24});
+        QCOMPARE(conversation.count(), 1);
+        QCOMPARE(conversation.takeFirst().at(0).toBool(), false);
+
+        // The overflow holds the update check, About and Quit.
+        QAbstractButton *more = nullptr;
+        for (auto *button : center->findChildren<QAbstractButton *>()) {
+            if (button->accessibleName() == "More") {
+                more = button;
+            }
+        }
+        QVERIFY(more != nullptr);
+        QTest::mouseClick(more, Qt::LeftButton);
+        auto *overflow = center->findChild<QMenu *>();
+        QVERIFY(overflow != nullptr);
+        QVERIFY(QTest::qWaitForWindowExposed(overflow));
+        QStringList entries;
+        for (auto *action : overflow->actions()) {
+            if (!action->isSeparator()) {
+                entries.push_back(action->text());
+            }
+        }
+        QCOMPARE(entries, (QStringList{"Check for updates", "About", "Quit"}));
+        // The menu opens above the button and stays on the screen.
+        QVERIFY(overflow->geometry().bottom() <= more->mapToGlobal(QPoint{0, 0}).y());
+        overflow->hide();
+
+        icon->activated(QSystemTrayIcon::Context);
+        QTRY_VERIFY(!center->isVisible());
+    }
+
+    void ControlCenterFitsTraditionalChinese()
+    {
+        QTranslator traditionalChinese;
+        const auto translationsDir = QCoreApplication::applicationDirPath() + "/translations";
+        QVERIFY(traditionalChinese.load(QLocale{"zh_TW"}, "apd", "_", translationsDir));
+        QVERIFY(QCoreApplication::installTranslator(&traditionalChinese));
+        Gui::Theme::ApplyApplicationTypography(QLocale{"zh_TW"});
+        {
+            auto backend = std::make_shared<Core::QuickConnect::NullBackend>();
+            Core::QuickConnect::Controller quickConnect{backend};
+            Gui::TrayIcon tray{[] { return 0; }, quickConnect};
+            auto *center = tray.findChild<Gui::ControlCenter *>();
+            QVERIFY(center != nullptr);
+            Core::AirPods::State state;
+            state.model = Core::AirPods::Model::AirPods_4_ANC;
+            state.pods.left.battery = 100;
+            state.pods.right.battery = 90;
+            state.pods.right.isCharging = true;
+            state.caseBox.battery = 40;
+            state.controls.listeningMode = Core::Aap::ListeningMode::Adaptive;
+            state.controls.conversationAwareness = false;
+            state.controls.personalizedVolume = true;
+            state.aap = Core::Aap::Availability::Ready;
+            tray.SetAapAvailability(Core::Aap::Availability::Ready);
+            tray.UpdateState(state);
+            tray.ShowContextMenu(
+                QGuiApplication::primaryScreen()->availableGeometry().bottomRight());
+            QVERIFY(QTest::qWaitForWindowExposed(center));
+            QTest::qWait(450);
+            QVERIFY(center->grab().save(
+                QStringLiteral(APD_BINARY_DIR "/UiValidation/control-center-zh-TW.png")));
+            center->hide();
+        }
+        QCoreApplication::removeTranslator(&traditionalChinese);
+        Gui::Theme::ApplyApplicationTypography(QLocale{"en_US"});
     }
 
     void SettingsWindowOffersTheAirPodsOwnSettings()

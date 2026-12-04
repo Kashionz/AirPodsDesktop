@@ -59,7 +59,7 @@ apd_support ──▶ apd_domain ──┬──▶ apd_core ──────�
 | `apd_domain` | `AirPodsAdvertisement`, `AirPodsStateManager`, `AppleCP` — pure protocol/state logic | `apd_support` only |
 | `apd_core` | `AirPods::Manager`, `Settings`, `SettingsRepository`, `Update`, `LowAudioLatency`, `Debug`, and the `_win.cpp` platform impls | `apd_domain`, Qt Multimedia, cpr, nlohmann_json, boost::pfr |
 | `apd_presentation` | `MainWindowPresentation` view models — plain state→struct mapping, no widgets | `apd_domain` only |
-| `apd_gui` | `MainWindow`, `TrayIcon`, `TaskbarStatus`, `SelectWindow`, `UpdateWindow`, `SettingsWindow`, `Theme`, `AnimationPlayback`, `Widget::Battery`, `Widget::AnimationView` | `apd_core` + `apd_presentation`, Qt Widgets/Svg/Multimedia |
+| `apd_gui` | `MainWindow`, `TrayIcon`, `ControlCenter` (the tray's right-click popup), `TaskbarStatus`, `SelectWindow`, `UpdateWindow`, `SettingsWindow`, `Theme`, `AnimationPlayback`, `Widget::Battery`, `Widget::AnimationView` | `apd_core` + `apd_presentation`, Qt Widgets/Svg/Multimedia |
 | `AirPodsDesktop` | `Main.cpp`, `Application.cpp`, resources | `apd_gui` + SingleApplication |
 
 Domain and view-model tests link `apd_core` + `apd_presentation` + Qt Test and run without a

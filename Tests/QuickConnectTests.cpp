@@ -350,7 +350,7 @@ private slots:
     void singleClickOpensMainWindowWhenQuickConnectIsDisabled();
     void singleClickRequestsQuickConnectImmediately();
     void doubleClickDoesNotOpenMainWindow();
-    void contextMenuDoesNotRequestQuickConnect();
+    void contextMenuOpensControlCenter();
     void unknownActivationDoesNothing();
 };
 
@@ -628,11 +628,13 @@ void QuickConnectTests::doubleClickDoesNotOpenMainWindow()
     }
 }
 
-void QuickConnectTests::contextMenuDoesNotRequestQuickConnect()
+void QuickConnectTests::contextMenuOpensControlCenter()
 {
-    QCOMPARE(
-        Gui::GetTrayActivationAction(QSystemTrayIcon::Context, true),
-        Gui::TrayActivationAction::None);
+    for (const bool enabled : {false, true}) {
+        QCOMPARE(
+            Gui::GetTrayActivationAction(QSystemTrayIcon::Context, enabled),
+            Gui::TrayActivationAction::ShowControlCenter);
+    }
 }
 
 void QuickConnectTests::unknownActivationDoesNothing()
